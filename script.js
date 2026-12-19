@@ -199,27 +199,11 @@ function normalizeAllWhatsAppPhoneNumbers() {
 function syncWhatsAppFloatWithPage() {
     const float = document.querySelector('a.whatsapp-float');
     if (!float) return;
-
-    const reference = Array.from(document.querySelectorAll('a[href*="wa.me"], a[href*="whatsapp.com"]'))
-        .find((anchor) => !anchor.classList.contains('whatsapp-float') && anchor.getAttribute('href')?.includes('text='));
-
-    if (reference) {
-        try {
-            const refUrl = new URL(reference.getAttribute('href'), window.location.origin);
-            const text = refUrl.searchParams.get('text');
-            const floatUrl = new URL(float.getAttribute('href') || `https://wa.me/${LC_WHATSAPP_PHONE}`, window.location.origin);
-            floatUrl.pathname = `/${LC_WHATSAPP_PHONE}`;
-            if (text) floatUrl.searchParams.set('text', text);
-            float.setAttribute('href', floatUrl.toString());
-            return;
-        } catch (e) {
-            /* fallback abaixo */
-        }
-    }
-
+    // Botão flutuante sempre com mensagem genérica (não copiar o texto
+    // do primeiro card da página, ex.: Harmonização Facial na home).
     float.setAttribute(
         'href',
-        `https://wa.me/${LC_WHATSAPP_PHONE}?text=${encodeURIComponent(getDefaultWhatsAppMessageForPage())}`
+        `https://wa.me/${LC_WHATSAPP_PHONE}?text=${encodeURIComponent('Olá! Quero saber mais sobre os tratamentos da LC Estética e Saúde Integrativa.')}`
     );
 }
 
