@@ -925,3 +925,36 @@ if (document.body) {
 // ========================================
 // FIM DO SCRIPT
 // ========================================
+
+// ========================================
+// AVISO DE RECESSO — NATAL E ANO NOVO 2026/2027
+// ========================================
+(function showHolidayClosureBanner() {
+    var now = new Date();
+    var end = new Date('2027-01-03T00:00:00-03:00');
+    if (now >= end) return;
+    function render() {
+        if (!document.body || document.getElementById('lc-recesso-banner')) return;
+        var bar = document.createElement('div');
+        bar.id = 'lc-recesso-banner';
+        bar.setAttribute('role', 'status');
+        bar.style.cssText = 'position:fixed;top:0;left:0;width:100%;box-sizing:border-box;z-index:1001;background:#4a3520;color:#f7efe3;text-align:center;padding:10px 16px;font-size:14px;line-height:1.45;font-family:inherit;';
+        bar.innerHTML = '<strong>Recesso de fim de ano:</strong> a LC Estética estará fechada de <strong>24 a 26/12</strong> e de <strong>31/12 a 02/01</strong>. ' +
+            'Nos demais dias, atendemos de segunda a sábado, das 8h às 18h. ' +
+            'Agende pelo WhatsApp: <a href="https://wa.me/5561996522456" target="_blank" rel="noopener noreferrer" style="color:#e8c98a;font-weight:700;text-decoration:underline;">(61) 99652-2456</a>';
+        document.body.insertBefore(bar, document.body.firstChild);
+        function offsetHeader() {
+            var h = bar.offsetHeight;
+            var header = document.querySelector('.header');
+            if (header) header.style.top = h + 'px';
+            document.body.style.paddingTop = h + 'px';
+        }
+        offsetHeader();
+        window.addEventListener('resize', offsetHeader);
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', render);
+    } else {
+        render();
+    }
+})();
