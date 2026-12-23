@@ -931,7 +931,7 @@ if (document.body) {
 // ========================================
 (function showHolidayClosureBanner() {
     var now = new Date();
-    var end = new Date('2027-01-12T00:00:00-03:00');
+    var end = new Date('2027-01-11T00:00:00-03:00');
     if (now >= end) return;
     function render() {
         if (!document.body || document.getElementById('lc-recesso-banner')) return;
@@ -939,7 +939,7 @@ if (document.body) {
         bar.id = 'lc-recesso-banner';
         bar.setAttribute('role', 'status');
         bar.style.cssText = 'position:fixed;top:0;left:0;width:100%;box-sizing:border-box;z-index:1001;background:#4a3520;color:#f7efe3;text-align:center;padding:10px 16px;font-size:14px;line-height:1.45;font-family:inherit;';
-        bar.innerHTML = '<strong>Recesso de fim de ano:</strong> a LC Estética estará fechada de <strong>24 a 26/12</strong> e de <strong>31/12 a 11/01</strong>, com retorno em <strong>12/01</strong>. ' +
+        bar.innerHTML = '<strong>Recesso de fim de ano:</strong> a LC Estética estará fechada de <strong>24 a 26/12</strong> e de <strong>31/12 a 10/01</strong>, com retorno em <strong>11/01</strong>. ' +
             'Nos demais dias, atendemos de segunda a sábado, das 8h às 18h. ' +
             'Agende pelo WhatsApp: <a href="https://wa.me/5561996522456" target="_blank" rel="noopener noreferrer" style="color:#e8c98a;font-weight:700;text-decoration:underline;">(61) 99652-2456</a>';
         document.body.insertBefore(bar, document.body.firstChild);
